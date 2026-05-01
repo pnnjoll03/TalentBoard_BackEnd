@@ -1,0 +1,21 @@
+# Folder hasil build
+[Bb]in/
+[Oo]bj/
+
+# File konfigurasi sensitif
+appsettings.json
+appsettings.Development.json
+.env
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Folder Migrations (Boleh di-push, tapi jika ingin bersih bisa di-exclude)
+# migrations/
