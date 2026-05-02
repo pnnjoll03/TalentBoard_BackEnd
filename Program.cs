@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TalentBoard.API.Data;
 using dotenv.net;
+using TalentBoard.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,9 +18,15 @@ var password = Environment.GetEnvironmentVariable("DB_PASS");
 var connectionString = $"Host={host};Port={port};Database={database};Username={user};Password={password}";
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString(connectionString)));
+    options.UseNpgsql(connectionString));
+
+builder.Services.AddScoped<ITalentService, TalentService>();
+
+builder.Services.AddControllers();
 
 var app = builder.Build();
+
+app.MapControllers();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
